@@ -17,6 +17,31 @@ processing, and order management.
 The primary focus is on modularity, code reusability, maintainability,
 and extensibility.
 
+## Application Preview
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <b>Product Catalog</b>
+      <img src="screenshots/homepage.png" width="100%">
+    </td>
+    <td align="center" width="50%">
+      <b>Shopping Cart</b>
+      <img src="screenshots/cart.png" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <b>Order Management</b>
+      <img src="screenshots/orders.png" width="100%">
+    </td>
+    <td align="center">
+      <b>Admin Dashboard</b>
+      <img src="screenshots/admin.png" width="100%">
+    </td>
+  </tr>
+</table>
+
 ## Features
 
 ### Customer
