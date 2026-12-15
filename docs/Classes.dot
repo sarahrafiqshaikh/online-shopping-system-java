@@ -1,0 +1,18 @@
+digraph Classes {
+ graph [rankdir=TB,bgcolor="white",pad=.35,nodesep=.3,ranksep=.55]
+ node [shape=record,style="filled,rounded",fontname="Helvetica",color="#38705c",fillcolor="#eef7ed",margin="0.16,0.11"]
+ edge [fontname="Helvetica",fontsize=10,color="#486461"]
+ Store [label="{Store|catalog • orders|checkout() • remove()}"]
+ Product [label="{«abstract» Product|− stock • − price|salePrice() • discountPercent()}",fillcolor="#ffebcc"]
+ Payment [label="{«interface» Payment|processPayment(amount)}",fillcolor="#ffebcc"]
+ ShoppingCart [label="{ShoppingCart|add() • set() • checkout()}"]
+ Order [label="{Order|cancel() • advance()}"]
+ Store -> {ShoppingCart Order} [dir=back,arrowtail=diamond]
+ ShoppingCart -> Item [dir=back,arrowtail=diamond]
+ Order -> Line [dir=back,arrowtail=diamond]
+ Item -> Product [label=" references"]
+ Line -> Product [label=" restocks"]
+ ShoppingCart -> Payment [style=dashed,label=" uses"]
+ Product -> {Electronics Clothing Book} [dir=back,arrowtail=empty]
+ Payment -> {CashOnDelivery DemoCard} [dir=back,arrowtail=empty,style=dashed]
+}

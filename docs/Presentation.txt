@@ -1,0 +1,46 @@
+PARCEL  |  Five-minute OOP demonstration
+
+1. Start with Shop. Point to headphones at Rs 8,000 and a crewneck at
+   Rs 2,500. Ask how one pricing method gives different discounts.
+   Open Product.java. The abstract base class shares salePrice(), while
+   Electronics and Clothing inherit it and override discountPercent().
+   At runtime the object's actual class selects 10% or 20%. A Book uses 5%.
+
+2. Add one of each of the first two products. In Bag set the crewneck
+   quantity to 2. The subtotal is 7,200 + 4,000 = Rs 11,200.
+   ShoppingCart owns Item records. Each refers to an existing Product.
+   Removing an item leaves its product in the catalog. This illustrates
+   composition for items and a shared reference for products.
+
+3. Enter SAVE10, choose Demo card and place the order. Expect Rs 10,080.
+   Open Payment.java and ShoppingCart.checkout(). The cart depends on
+   the Payment interface. The call to processPayment dispatches to the
+   selected implementation. This shows abstraction and polymorphism.
+
+4. Check stock in Shop, then cancel in Orders. Stock returns to 8 and 12.
+   Product.stock is private. sell() checks quantity before changing it.
+   Order.cancel() prevents a second restoration. This shows encapsulation.
+   For an error example, add a product and request more units than available.
+
+5. Place another order using cash on delivery. Open Admin and ship it.
+   The customer can no longer cancel. Mark it delivered and check sales.
+   Change its catalog price. The old receipt still shows the original cost
+   because Order.Line stores a snapshot of the name, quantity and subtotal.
+
+VIVA QUESTIONS
+How is overloading different from overriding?
+ShoppingCart.add(Product) and add(Product,int) have different parameters.
+Java selects the overload at compile time. Each Product subclass overrides
+the same discountPercent() signature, with selection at runtime.
+
+How would you add another payment method?
+Implement Payment, add a choice in Payment.select and add an option to
+Views.bag. The cart checkout algorithm stays unchanged.
+
+Why check the whole bag again?
+Admin may change stock after an item is added. Checking every line first
+prevents a shortage on the last line from deducting earlier products.
+
+What would a public shop need?
+Separate accounts and access controls, database transactions for concurrent
+orders, persistent receipts, and an integrated payment and refund provider.
